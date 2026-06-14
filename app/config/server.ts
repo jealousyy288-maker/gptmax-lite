@@ -101,7 +101,7 @@ declare global {
 }
 
 const ACCESS_CODES = (function getAccessCodes(): Set<string> {
-  const code = process.env.CODE;
+  const code = (process.env.ACCESS_CODE ?? process.env.CODE);
 
   try {
     const codes = (code?.split(",") ?? [])
@@ -258,7 +258,7 @@ export const getServerSideConfig = () => {
     gaId: process.env.GA_ID || DEFAULT_GA_ID,
 
     needCode: ACCESS_CODES.size > 0,
-    code: process.env.CODE,
+    code: (process.env.ACCESS_CODE ?? process.env.CODE),
     codes: ACCESS_CODES,
 
     proxyUrl: process.env.PROXY_URL,
